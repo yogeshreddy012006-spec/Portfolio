@@ -1,0 +1,435 @@
+
+/********************* NOTES ************************
+Modern Portfolio Design for Yogesh Reddy
+Color Scheme: Purple/Blue gradient theme
+****************************************************/
+
+/************* Basic Resets ***************/
+
+h1, h2, h3, h4, p, ul, ol, blockquote {
+	margin: 0;
+	padding: 0;
+}
+
+nav ul, nav ol {
+	list-style-type: none;
+}
+
+/******** Additional resets *********/
+a { text-decoration:none; }
+
+img {
+	display: block;
+	max-width:100%; 
+	height: auto;
+}
+
+* { box-sizing: border-box; }
+
+/************ End CSS Reset  *************/
+
+
+/*********** Colors ***********
+
+primary = #6366f1 (Indigo);
+secondary = #8b5cf6 (Purple);
+accent = #ec4899 (Pink)
+background = #0f172a (Dark Slate);
+text default = #e2e8f0;
+
+
+********************************/
+
+
+/************* Basic Page Rules ************/
+
+body {
+	font-family: 'Poppins', sans-serif;
+	color: #e2e8f0;
+	background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+	margin: 0;
+	padding: 0;
+	line-height: 1.6;
+}
+
+/************* typography ************/
+
+h1, h2, h3, h4, nav { 
+	font-family: 'Poppins', sans-serif;
+	font-weight: 600; 
+}
+
+h1 {
+	font-size: 2.5rem;
+	margin-bottom: 0.5em;
+	background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+	line-height: 1.2;
+}
+
+h2 {
+	font-size: 2rem;
+	margin-bottom: 1em;
+	color: #fff;
+	position: relative;
+	padding-bottom: 15px;
+}
+
+h2::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	width: 60px;
+	height: 4px;
+	background: linear-gradient(90deg, #6366f1, #8b5cf6);
+	border-radius: 2px;
+}
+
+h3 { 
+	font-size: 1.4rem;
+	margin-bottom: 0.8em;
+	color: #a5b4fc;
+}
+
+h4 { 
+	font-size: 1.15rem;
+	margin-bottom: 0.5em;
+}
+	
+
+p {
+	line-height: 1.8em;
+	margin-bottom: 1em;
+	font-size: 1.05rem;
+}
+
+a { 
+	color: #a5b4fc;
+	transition: all 0.3s ease;
+}
+
+a:hover {
+	color: #ec4899;
+	transform: translateY(-2px);
+}
+
+.social { 
+	font-size: 2rem;
+	display: flex;
+	gap: 20px;
+	justify-content: center;
+	margin-top: 20px;
+}
+
+.social a {
+	width: 50px;
+	height: 50px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(99, 102, 241, 0.1);
+	border: 2px solid #6366f1;
+	border-radius: 50%;
+	transition: all 0.3s ease;
+}
+
+.social a:hover {
+	background: linear-gradient(135deg, #6366f1, #8b5cf6);
+	border-color: #8b5cf6;
+	transform: translateY(-5px) scale(1.1);
+	box-shadow: 0 10px 20px rgba(99, 102, 241, 0.4);
+}
+
+.centered { text-align:center; }
+
+/****************** Grid ******************/
+
+.primary { 
+	background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+	backdrop-filter: blur(10px);
+}
+
+.secondary { 
+	background: rgba(15, 23, 42, 0.8);
+	backdrop-filter: blur(10px);
+}
+
+
+/****************** Header and Main Navigation ****************/
+
+header {
+	padding: 30px 20px;
+	background: rgba(15, 23, 42, 0.95);
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+	position: sticky;
+	top: 0;
+	z-index: 1000;
+	backdrop-filter: blur(10px);
+}
+
+header .wrapper {
+	display: flex;
+	flex-direction: column-reverse;
+	flex-wrap: wrap;
+	align-items: center;
+}
+
+.logo-container {
+	display: flex;
+	flex-direction: row-reverse;
+	justify-content: center;
+	align-items: center;
+	gap: 20px;
+}
+
+#logo {
+	margin: 0;
+	border-radius: 50%;
+	border: 3px solid #6366f1;
+	box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+	transition: all 0.3s ease;
+}
+
+#logo:hover {
+	transform: scale(1.1) rotate(5deg);
+	box-shadow: 0 0 30px rgba(236, 72, 153, 0.6);
+}
+
+#mainnav {
+	margin-bottom: 20px;
+}
+
+#mainnav ul {
+	display: flex;
+	justify-content: center;
+	gap: 10px;
+}
+
+#mainnav ul li a {
+	display: block;
+	color: #e2e8f0;
+	padding: 10px 25px;
+	font-size: 1.1rem;
+	font-weight: 500;
+	border-radius: 8px;
+	background: rgba(99, 102, 241, 0.1);
+	border: 2px solid transparent;
+	transition: all 0.3s ease;
+}
+
+#mainnav ul li a:hover {
+	background: linear-gradient(135deg, #6366f1, #8b5cf6);
+	border-color: #8b5cf6;
+	transform: translateY(-2px);
+	box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);
+}
+
+
+/***************** Section Specific Rules *****************/
+
+section {
+	padding: 60px 20px;
+	margin: 20px 0;
+}
+
+#work {
+	background: rgba(255, 255, 255, 0.05);
+	border-radius: 20px;
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+#work img, .additional-projects img {
+	width: 100%;
+	margin-bottom: 20px;
+	border-radius: 15px;
+	transition: all 0.3s ease;
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+#work img:hover {
+	transform: scale(1.05);
+	box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+}
+
+.featured, .projects, #page-template #work section {
+	margin-bottom: 40px;
+}
+
+.featured img {
+	border: 3px solid #6366f1;
+}
+
+#about {
+	background: rgba(139, 92, 246, 0.05);
+	border-radius: 20px;
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.two-col {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 30px;
+}
+
+.two-col img {
+	border-radius: 50%;
+	border: 4px solid #6366f1;
+	box-shadow: 0 0 30px rgba(99, 102, 241, 0.5);
+	max-width: 250px;
+}
+
+#contact {
+	text-align: center;
+	border-radius: 20px;
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+#contact p {
+	font-size: 1.2rem;
+	line-height: 2em;
+}
+
+#contact i {
+	color: #6366f1;
+	margin-right: 10px;
+	font-size: 1.3rem;
+}
+
+footer {
+	padding: 30px 20px;
+	text-align: center;
+	background: rgba(15, 23, 42, 0.95);
+	border-top: 2px solid rgba(99, 102, 241, 0.3);
+	margin-top: 40px;
+}
+
+footer p {
+	color: #94a3b8;
+	font-size: 0.95rem;
+}
+
+@media only screen and (min-width: 650px) {
+	header .wrapper {
+		flex-direction: row;
+		justify-content: space-between;
+	}
+	
+	#mainnav {
+		margin-bottom: 0;
+	}
+	
+	.two-col {
+		flex-direction: row;
+		text-align: left;
+	}
+	
+	.two-col img {
+		max-width: 200px;
+	}
+	
+	#work {
+		padding: 60px 40px;
+	}
+	
+	#work article, h2 {
+		padding: 0 10px;
+	}
+	
+	.projects, #page-template #work section  {
+		display: flex;
+		flex-wrap: wrap;
+	}
+	
+	.projects article, #page-template #work section article {
+		width: 50%;
+	}
+	
+	.additional-projects .wrapper{
+		display: flex;
+		flex-wrap: wrap;
+	}
+	
+	.additional-projects h2 {
+		flex-basis: 100%;
+	}
+	
+	.additional-projects article {
+		width: 50%;
+		padding: 0 10px;
+	}
+}
+
+@media only screen and (min-width: 768px) {
+	.featured {
+		display: flex;
+	}
+	
+	.featured article {
+		flex: 1;
+	}
+	
+	.additional-projects article {
+		width: 25%;
+	}
+	
+	.two-col {
+		align-items: flex-start;
+	}
+	
+	.two-col img {
+		max-width: 250px;
+	}
+}
+
+@media only screen and (min-width: 1040px) {
+	.wrapper {
+		max-width: 1200px;
+		margin: auto;
+		padding: 0 20px;
+	}
+	
+	header .wrapper {
+		padding: 0 20px;
+	}
+	
+	h1 {
+		font-size: 3rem;
+	}
+	
+	h2 {
+		font-size: 2.5rem;
+	}
+	
+	.projects article {
+		width: 25%;
+	}
+	
+	section {
+		padding: 80px 40px;
+	}
+}
+
+/* Smooth scrolling */
+html {
+	scroll-behavior: smooth;
+}
+
+/* Animation for elements */
+@keyframes fadeInUp {
+	from {
+		opacity: 0;
+		transform: translateY(30px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+section {
+	animation: fadeInUp 0.6s ease-out;
+}
